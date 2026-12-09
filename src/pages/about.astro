@@ -1,3 +1,7 @@
+---
+import Footer from "../components/Footer.astro";
+---
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +9,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Learn more about Kathy, her background, hobbies, and interests.">
     <title>About Me | Kathy's Portfolio</title>
-    <link rel="icon" type="image/png" href="assets/imgs/cat.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="theme.js" defer></script>
+    <link rel="icon" type="image/png" href="/assets/imgs/cat.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/theme.js" defer></script>
 </head>
 
 <body>
@@ -15,19 +19,16 @@
         <nav aria-label="Main navigation">
             <ul>
                 <li>
-                    <a href="index.html" aria-label="Home">
-                        <img src="assets/imgs/cat.png"
+                    <a href="/" aria-label="Home">
+                        <img src="/assets/imgs/cat.png"
                              alt="Cute cat"
                              width="35"
                              height="35">
                     </a>
                 </li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="work.html">Work</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="experiments.html">Experiments</a></li>
-                <li><a href="form-no-js.html">Form, no JS</a></li>
-                <li><a href="form-with-js.html">Form with JS</a></li>
+               <li><a href="/about/">About</a></li>
+                <li><a href="/work/">Work</a></li>
+                <li><a href="/form/">Contact</a></li>
                 <li><button type="button" id="theme-toggle" hidden>Switch to Dark Mode</button></li>
             </ul>
         </nav>
@@ -42,8 +43,8 @@
             <h2 id="background-heading">Background</h2>
 
             <picture>
-                <source srcset="assets/imgs/placeholder.png" type="image/png">
-                <img src="assets/imgs/placeholder.png"
+                <source srcset="/assets/imgs/placeholder.png" type="image/png">
+                <img src="/assets/imgs/placeholder.png"
                     alt="Placeholder image representing my background"
                     width="300">
             </picture>
@@ -60,8 +61,8 @@
             <h2 id="hobbies-heading">Hobbies</h2>
 
             <picture>
-                <source srcset="assets/imgs/placeholder.png" type="image/png">
-                <img src="assets/imgs/placeholder.png"
+                <source srcset="/assets/imgs/placeholder.png" type="image/png">
+                <img src="/assets/imgs/placeholder.png"
                     alt="Placeholder image representing my background"
                     width="300">
             </picture>
@@ -83,15 +84,15 @@
                     &#8592;
                 </button>
 
-                <img src="assets/imgs/placeholder.png"
+                <img src="/assets/imgs/placeholder.png"
                     alt="Gallery photo 1"
                     width="200">
 
-                <img src="assets/imgs/placeholder.png"
+                <img src="/assets/imgs/placeholder.png"
                     alt="Gallery photo 2"
                     width="200">
 
-                <img src="assets/imgs/placeholder.png"
+                <img src="/assets/imgs/placeholder.png"
                     alt="Gallery photo 3"
                     width="200">
 
@@ -102,19 +103,7 @@
         </section>
     </main>
 
-    <footer>
-        <h2>Kathy Charry</h2>
-        <p>Computer Science Student at UC San Diego</p>
+    <Footer /> 
 
-        <nav aria-label="Social links">
-            <ul>
-                <li><a href="mailto:kathycharry27@gmail.com">Email</a></li>
-                <li><a href="https://linkedin.com/in/kacharry">LinkedIn</a></li>
-                <li><a href="https://github.com/kcharry">GitHub</a></li>
-            </ul>
-        </nav>
-
-        <p><small>&copy; 2026 Kathy Charry</small></p>
-    </footer>
 </body>
 </html>

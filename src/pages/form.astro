@@ -1,12 +1,18 @@
+---
+import Footer from "../components/Footer.astro";
+---
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Part 1 - Implement a Contact Form with HTML and CSS.">
-    <title>Form, No js</title>
-    <link rel="icon" type="image/png" href="assets/imgs/cat.png">
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Contact form for any questions/concerns">
+    <title>Contact | Kathy's Portfoli</title>
+    <link rel="icon" type="image/png" href="/assets/imgs/cat.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/theme.js" defer></script>
+    <script src="/form.js" defer></script>
 </head>
 
 <body>
@@ -14,44 +20,43 @@
         <nav aria-label="Main navigation">
             <ul>
                 <li>
-                    <a href="index.html" aria-label="Home">
-                        <img src="assets/imgs/cat.png"
+                    <a href="/" aria-label="Home">
+                        <img src="/assets/imgs/cat.png"
                              alt="Cute cat"
                              width="35"
                              height="35">
                     </a>
                 </li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="work.html">Work</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="experiments.html">Experiments</a></li>
-                <li><a href="form-no-js.html">Form, no JS</a></li>
-                <li><a href="form-with-js.html">Form with JS</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/work/">Work</a></li>
+                <li><a href="/form/">Contact</a></li>
                 <li><button type="button" id="theme-toggle" hidden>Switch to Dark Mode</button></li>
             </ul>
         </nav>
     </header>
 
     <main> 
-        <p>Fields marked with <span style="color:red">*</span> are required.</p>
+        <p>Fields marked with <span style="color:#b42318">*</span> are required.</p>
 
         <form action="https://httpbin.org/post" method="post">
             <fieldset>
                 <legend>Contact form</legend>
-
+                
                 <p>
                     <label for="name">Name (1-100 characters):</label>
                     <input type="text" id="name" name="name" 
                             autocomplete="name"
                             minlength="1" maxlength="100" 
-                            required>
+                            required
+                            aria-describedby="name-error">
                 </p>
 
                 <p>
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" 
                             autocomplete="email" 
-                            required>
+                            required
+                            aria-describedby="email-error">
                 </p>
 
                 <p> 
@@ -59,15 +64,24 @@
                     <textarea id="comments" name="comments" 
                                 rows="5" 
                                 minlength="10" maxlength="1000"
-                                required></textarea>
+                                required
+                                aria-describedby="comments-error comments-info"></textarea>
                 </p>
 
+                <div id="error-messages" aria-live="polite"></div>
+
+                <p id="comment-info" aria-live="polite" hidden>1000 characters remaining.</p>
+
                 <input type="hidden" name="possible_bot" value="true">
+
+                <input type="hidden" name="form-errors" id="form-errors">
 
                 <button type="submit">Submit</button>
 
             </fieldset>
         </form>
     </main>
+
+    <Footer />
 </body>
 </html>

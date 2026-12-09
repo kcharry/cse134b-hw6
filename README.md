@@ -1,21 +1,37 @@
-## Part 4 - Static Site Generator
+# SSG Exercise
 
-The Astro SSG exercise is located in `ssg-exercise/starry-sphere/`.
+This exercise uses Astro to generate two pages from my personal portfolio: Home and About.
 
-It generates two portfolio pages:
-- **Home:** `/`
-- **About:** `/about/`
+## Project Structure
 
-Both pages use a shared footer component located at `ssg-exercise/starry-sphere/src/components/Footer.astro`. Updating this component and rebuilding the project updates the footer on both pages.
+The Astro project is located in `starry-sphere/` inside this folder.
 
-See [`ssg-exercise/README.md`](ssg-exercise/README.md) for instructions on installing dependencies, building, and previewing the pages locally.
+- `starry-sphere/src/pages/index.astro` - Home page
+- `starry-sphere/src/pages/about.astro` - About page
+- `starry-sphere/src/components/Footer.astro` - Shared footer component
+- `starry-sphere/public/` - Static assets, stylesheets, and scripts
 
-## Design Note - Cat Facts Component
+## Shared Component
 
-The goal of the Cat Facts component is to let visitors discover interesting facts about cats.
+Both pages use the same `Footer.astro` component. This allows the footer to be maintained in one place and reused across both pages. Changes to the component appear on both pages after rebuilding the project.
 
-When a visitor clicks the **Get Cat Fact** button, the component calls `loadFact()`, which sends an asynchronous `fetch()` request to the Cat Facts API at `https://catfact.ninja/fact`. While waiting for the response, the component displays "Loading cat fact..." in its status area.
+## Setup and Commands
 
-When the request succeeds, the component checks that the response is successful and that the `fact` field contains a string. It then updates the displayed fact using `textContent` and changes the status message to "Now you know!"
+Install dependencies:
 
-If the request fails, such as when the API is unavailable, the response is unsuccessful, or the returned data is invalid, the component displays "Could not load a cat fact, try again!" The visitor can click **Get Cat Fact** again to retry without reloading the page.
+    npm install
+
+Build the static pages:
+
+    npm run build
+
+Preview the generated site locally:
+
+    npm run preview
+
+## Preview Pages
+
+After starting the preview server, visit:
+
+- Home: http://localhost:4321/
+- About: http://localhost:4321/about/
