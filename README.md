@@ -1,37 +1,57 @@
-# SSG Exercise
+# CSE 134B Homework 6
 
-This exercise uses Astro to generate two pages from my personal portfolio: Home and About.
+## Build and Preview
 
-## Project Structure
-
-The Astro project is located in `starry-sphere/` inside this folder.
-
-- `starry-sphere/src/pages/index.astro` - Home page
-- `starry-sphere/src/pages/about.astro` - About page
-- `starry-sphere/src/components/Footer.astro` - Shared footer component
-- `starry-sphere/public/` - Static assets, stylesheets, and scripts
-
-## Shared Component
-
-Both pages use the same `Footer.astro` component. This allows the footer to be maintained in one place and reused across both pages. Changes to the component appear on both pages after rebuilding the project.
-
-## Setup and Commands
+This project uses Astro to generate a static website.
 
 Install dependencies:
 
-    npm install
+```bash
+npm install
+```
 
-Build the static pages:
+Build the site:
 
-    npm run build
+```bash
+npm run build
+```
 
-Preview the generated site locally:
+Preview the production build locally:
 
-    npm run preview
+```bash
+npm run preview
+```
 
-## Preview Pages
+## Part 1: Shared Components
 
-After starting the preview server, visit:
+The website uses shared Astro components to keep the navigation and footer consistent across pages:
 
-- Home: http://localhost:4321/
-- About: http://localhost:4321/about/
+- `src/components/Nav.astro`
+- `src/components/Footer.astro`
+
+These components are reused across the Home, About, Form, and Work pages. Editing either shared component and rebuilding the site updates all pages that use it.
+
+Deployed pages to check after editing a shared component:
+
+- [Home](https://cse134b-portfolio-capstone.netlify.app/)
+- [About](https://cse134b-portfolio-capstone.netlify.app/about/)
+- [Form](https://cse134b-portfolio-capstone.netlify.app/work/)
+- [Work](https://cse134b-portfolio-capstone.netlify.app/form/)
+
+## Part 2: Content Collections
+
+Project entries are stored as Markdown files in `src/content/projects/`. The collection is configured in `src/content.config.ts`, which defines the schema for each project entry.
+
+The Work index is generated from the project collection, and individual project detail pages are generated dynamically using the project slugs.
+
+To test adding a new entry:
+
+1. Add a new Markdown file to `src/content/projects/`.
+2. Include the required frontmatter fields: `title`, `summary`, `role`, and `context`.
+3. Rebuild the site using `npm run build`.
+4. Check that the new project appears on the Work index and that its detail page is generated.
+
+Deployed pages to check after adding an entry:
+
+- [Work index](Dhttps://cse134b-portfolio-capstone.netlify.app/work/)
+- [New project detail page](https://cse134b-portfolio-capstone.netlify.app/work/autumn-moon-festival/)
