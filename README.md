@@ -4,6 +4,8 @@
 
 This project uses Astro to generate a static website.
 
+**Node.js version:** 26.15.0
+
 Install dependencies:
 
 ```bash
@@ -35,8 +37,8 @@ Deployed pages to check after editing a shared component:
 
 - [Home](https://cse134b-portfolio-capstone.netlify.app/)
 - [About](https://cse134b-portfolio-capstone.netlify.app/about/)
-- [Form](https://cse134b-portfolio-capstone.netlify.app/work/)
-- [Work](https://cse134b-portfolio-capstone.netlify.app/form/)
+- [Form](https://cse134b-portfolio-capstone.netlify.app/form/)
+- [Work](https://cse134b-portfolio-capstone.netlify.app/work/)
 
 ## Part 2: Content Collections
 
