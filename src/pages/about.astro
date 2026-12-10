@@ -13,6 +13,7 @@ import Nav from "../components/Nav.astro";
     <link rel="icon" type="image/png" href="/assets/imgs/cat.png">
     <link rel="stylesheet" href="/style.css">
     <script src="/theme.js" defer></script>
+    <script src="/cat-facts.js" defer></script>
 </head>
 
 <body>
@@ -86,6 +87,16 @@ import Nav from "../components/Nav.astro";
                     &#8594;
                 </button>
             </div>
+        </section>
+
+        <!-- Part 4: Cat facts! -->
+        <section aria-labelledby="cat-facts-heading">
+            <h2 id="cat-facts-heading">I LOVE Cats!</h2>
+            <h3>Learn some cat facts with me</h3>
+
+            <cat-facts id="cat-facts-component"></cat-facts>
+
+            <button type="button" id="compact-toggle">Switch to Compact View</button>
         </section>
     </main>
 
