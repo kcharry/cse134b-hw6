@@ -1,5 +1,6 @@
 ---
 import Footer from "../components/Footer.astro";
+import Nav from "../components/Nav.astro";
 ---
 
 <!DOCTYPE html>
@@ -16,22 +17,7 @@ import Footer from "../components/Footer.astro";
 </head>
 <body>
     <header>
-        <nav aria-label="Main navigation">
-            <ul>
-                <li>
-                    <a href="/" aria-label="Home">
-                        <img src="/assets/imgs/cat.png"
-                             alt="Cute cat"
-                             width="35"
-                             height="35">
-                    </a>
-                </li>
-                <li><a href="/about/">About</a></li>
-                <li><a href="/work/">Work</a></li>
-                <li><a href="/form/">Contact</a></li>
-                <li><button type="button" id="theme-toggle" hidden>Switch to Dark Mode</button></li>
-            </ul>
-        </nav>
+        <Nav />
     </header>
 
     <main>
