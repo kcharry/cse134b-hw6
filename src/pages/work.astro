@@ -1,6 +1,9 @@
 ---
 import Footer from "../components/Footer.astro";
 import Nav from "../components/Nav.astro";
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
 ---
 
 <!DOCTYPE html>
@@ -292,186 +295,18 @@ import Nav from "../components/Nav.astro";
         <section aria-labelledby="projects-heading">
             <h2 id="projects-heading">Projects</h2>
 
-            <div class ="folder-grid">
-                <button type="button"
-                        command="show-modal"
-                        commandfor="project-one">
-                    <img src="/assets/imgs/folder.png"
-                         alt="Project folder"
-                         width="120">
-                    <span>PolicyGuard</span>
-                </button>
+            <div class="folder-grid">
+                {projects.map((project) => (
+                    <a class="project-card" href={`/work/${project.id}/`}>
+                        <img
+                            src="/assets/imgs/folder.png"
+                            alt=""
+                            width="120"
+                        />
 
-                <dialog id="project-one">
-                    <article>
-                        <header>
-                            <h3>PolicyGuard</h3>
-                            <p><strong>Full Stack Developer</strong></p>
-                            <p>Microsoft Global Intern Hackathon 2026</p>
-                        </header>
-
-                        <p>
-                            Built an AI-assisted privacy and compliance scanner
-                            that identifies risks in source code and datasets,
-                            explains violations, and proposes fixes.
-                        </p>
-
-                        <h4>What I Built</h4>
-                        <ul>
-                            <li>
-                                Developed an asynchronous scanning service using
-                                C#, ASP.NET Core, and Entity Framework Core.
-                            </li>
-                            <li>
-                                Built a React and TypeScript frontend to display
-                                detected privacy and security risks and suggested fixes.
-                            </li>
-                            <li>
-                                Implemented AI-assisted analysis to help users
-                                understand violations and review potential fixes.
-                            </li>
-                        </ul>
-
-                        <p>
-                            <strong>Achievement:</strong>
-                            1st Place, Leverage AI for Data track
-                            at the Microsoft Global Intern Hackathon 2026.
-                        </p>
-
-                        <footer>
-                            <p>
-                                <strong>Technologies:</strong>
-                                C#, ASP.NET Core, React, TypeScript, EF Core
-                            </p>
-                            <p>
-                                <a href="https://github.com/Vyshnavi-MSFT/policyguard">
-                                    View on GitHub
-                                </a>
-                            </p>
-                        </footer>
-                    </article>
-
-                    <button type="button" command="close" commandfor="project-one">
-                        Close
-                    </button>
-                </dialog>
-
-
-                <button type="button"
-                        command="show-modal"
-                        commandfor="project-two">
-                    <img src="/assets/imgs/folder.png"
-                         alt="Project folder"
-                         width="120">
-                    <span>Runway Avenue Site</span>
-                </button>
-
-                <dialog id="project-two">
-                    <article>
-                        <header>
-                            <h3>Runway Avenue Website</h3>
-                            <p><strong>Full Stack Developer</strong></p>
-                            <p>CSE Society at UCSD</p>
-                        </header>
-
-                        <p>
-                            Developed the official marketing website for a
-                            fashion-tech startup, showcasing its features,
-                            company updates, and announcements.
-                        </p>
-
-                        <h4>What I Built</h4>
-                        <ul>
-                            <li>
-                                Developed a responsive website using Next.js,
-                                React, TypeScript, and Tailwind CSS.
-                            </li>
-                            <li>
-                                Created dynamic Blog and Learn More pages
-                                to showcase content and product information.
-                            </li>
-                            <li>
-                                Implemented privacy-conscious session tracking
-                                and behavioral analytics to support user acquisition.
-                            </li>
-                        </ul>
-
-                        <footer>
-                            <p>
-                                <strong>Technologies:</strong>
-                                Next.js, React, TypeScript, Tailwind CSS, Supabase
-                            </p>
-                            <p>
-                                <a href="https://github.com/CSES-Dev/runway-ave">
-                                    View on GitHub
-                                </a>
-                            </p>
-                        </footer>
-                    </article>
-
-                    <button type="button" command="close" commandfor="project-two">
-                        Close
-                    </button>
-                </dialog>
-
-                <button type="button"
-                        command="show-modal"
-                        commandfor="project-three">
-                    <img src="/assets/imgs/folder.png"
-                         alt="Project folder"
-                         width="120">
-                    <span>Autumn Moon Festival Site</span>
-                </button>
-
-                <dialog id="project-three">
-                    <article>
-                        <header>
-                            <h3>Autumn Moon Festival Site</h3>
-                            <p><strong>Front-end Developer</strong></p>
-                            <p>Design Co UP-Grade</p>
-                        </header>
-
-                        <p>
-                            Collaborated with a cross-functional team to build
-                            a website promoting an Autumn Moon Festival hosted
-                            by a nonprofit partner.
-                        </p>
-
-                        <h4>What I Built</h4>
-                        <ul>
-                            <li>
-                                Developed a responsive website using Vue.js
-                                to share festival information and promote attendance.
-                            </li>
-                            <li>
-                                Incorporated user research and stakeholder feedback
-                                into the website's design and implementation.
-                            </li>
-                            <li>
-                                Worked with teammates to deliver a cohesive
-                                experience for the nonprofit's audience.
-                            </li>
-                        </ul>
-
-                        <footer>
-                            <p><strong>Technologies:</strong> Vue.js, HTML, CSS</p>
-                            <p>
-                                <a href="https://github.com/alanttran/autumnmoon">
-                                    View on GitHub
-                                </a>
-                            </p>
-                            <p>
-                                <a href="https://alanttran.github.io/autumnmoon/">
-                                    View Live Project
-                                </a>
-                            </p>
-                        </footer>
-                    </article>
-
-                    <button type="button" command="close" commandfor="project-three">
-                        Close
-                    </button>
-                </dialog>
+                        <span>{project.data.title}</span>
+                    </a>
+                ))}
             </div>
         </section>
 
