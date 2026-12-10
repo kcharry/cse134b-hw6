@@ -53,5 +53,5 @@ To test adding a new entry:
 
 Deployed pages to check after adding an entry:
 
-- [Work index](Dhttps://cse134b-portfolio-capstone.netlify.app/work/)
+- [Work index](https://cse134b-portfolio-capstone.netlify.app/work/)
 - [New project detail page](https://cse134b-portfolio-capstone.netlify.app/work/autumn-moon-festival/)
