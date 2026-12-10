@@ -16,6 +16,7 @@ const projects = await getCollection("projects");
     <link rel="icon" type="image/png" href="/assets/imgs/cat.png">
     <link rel="stylesheet" href="/style.css">
     <script src="/theme.js" defer></script>
+    <script src="/project-explorer.js" defer></script>
 </head>
 
 <body>
@@ -294,10 +295,21 @@ const projects = await getCollection("projects");
         <!-- Projects -->
         <section aria-labelledby="projects-heading">
             <h2 id="projects-heading">Projects</h2>
+            <form id="project-filter">
+                <label for="topic">Filter by topic:</label>
+                <select id="topic" name="topic">
+                    <option value="all">All Projects</option>
+                    <option value="AI / Machine Learning">AI / Machine Learning</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Research">Research</option>
+                </select>
+                <button type="submit">Find Projects</button>
+            </form>
+            <p id="status" aria-live="polite"></p>
 
             <div class="folder-grid">
                 {projects.map((project) => (
-                    <a class="project-card" href={`/work/${project.id}/`}>
+                    <a class="project-card" href={`/work/${project.id}/`} data-topics={JSON.stringify(project.data.topics)}>
                         <img
                             src="/assets/imgs/folder.png"
                             alt=""

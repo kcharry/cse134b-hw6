@@ -299,6 +299,10 @@ section picture img {
     color: var(--color-muted);
 }
 
+.folder-grid .project-card[hidden] {
+    display: none;
+}
+
 .folder-grid button[command="show-modal"] {
     border-color: transparent;
 }

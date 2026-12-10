@@ -1,5 +1,7 @@
 ---
 title: "Autumn Moon Festival Site"
+topics:
+  - Web Development
 summary: "A website promoting an Autumn Moon Festival hosted by a nonprofit partner."
 role: "Front-end Developer"
 context: "Design Co UP-Grade"

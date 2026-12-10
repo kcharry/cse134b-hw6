@@ -1,5 +1,8 @@
 ---
 title: "PolicyGuard"
+topics:
+  - AI / Machine Learning
+  - Web Development
 summary: "An AI-assisted privacy and compliance scanner that identifies risks in source code and datasets, explains violations, and proposes fixes."
 role: "Full Stack Developer"
 context: "Microsoft Global Intern Hackathon 2026"
