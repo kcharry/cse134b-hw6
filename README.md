@@ -92,3 +92,13 @@ ChatGPT said that my ProjectLayout.astro is already maintainable because it uses
 I would adopt the suggestion but slightly change it. I would add a Props interface to explicitly define the expected type of the title. However, I would only provide a default value if a missing title is an acceptable scenario. Otherwise, keeping it required would help catch mistakes rather than hide them.
 
 Before making the change, I would test the layout with a normal title and verify that it appears correctly in the browser tab. I would also run npx astro check to verify the prop typing and ensure the navigation, footer, and page content still render correctly.
+
+## Extra Credit
+
+[Project Explorer SPA](https://cse134b-portfolio-capstone.netlify.app/work/)
+
+The Project Explorer allows users to filter projects by topic without reloading the page. When the filter form is submitted, `project-explorer.js` prevents the default form submission, displays a loading message, and sends a POST request to `https://api.oq-134b.site/validate-inputs` with a JSON body containing the selected topic and a `Content-Type: application/json` header.
+
+The script checks the response status, parses the returned JSON, and uses the validated topic from `data.inputs.topic` to filter the project cards. It also updates the URL query parameter so filtered views can be shared or restored after refreshing the page. The `popstate` event listener restores the previous filter when users navigate with the browser's Back and Forward buttons.
+
+If `event.preventDefault()` were removed, the browser would perform the form's default submission and navigate or reload the page instead of allowing the JavaScript to handle the filtering flow dynamically.
