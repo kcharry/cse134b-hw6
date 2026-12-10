@@ -47,6 +47,7 @@ class CatFacts extends HTMLElement {
 
     async loadFact() {
         this.status.textContent = "Loading cat fact...";
+        this.nextButton.disabled = true;
 
         try {
             const response = await fetch("https://catfact.ninja/fact");
@@ -62,9 +63,13 @@ class CatFacts extends HTMLElement {
 
             this.factDisplay.textContent = data.fact;
             this.status.textContent = "Now you know!";
+            this.nextButton.textContent = "Get Another Fact";
         } catch (error) {
             this.status.textContent = "Could not load a cat fact, try again!";
+            this.nextButton.textContent = "Try Again";
             console.error(error);
+        } finally {
+            this.nextButton.disabled = false;
         }
     }
 }
